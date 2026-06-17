@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZAUQ Multicuisine | Culinary District</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--black:#0B0B0B;
+--card:#121212;
+--green:#0E7C66;
+--gold:#D4AF37;
+--white:#ffffff;
+--gray:#cfcfcf;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--black);
+color:white;
+overflow-x:hidden;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+nav{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+
+padding:22px 8%;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:rgba(0,0,0,.75);
+backdrop-filter:blur(20px);
+
+z-index:9999;
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.logo{
+
+font-family:'Playfair Display',serif;
+
+font-size:40px;
+
+font-weight:800;
+
+color:var(--gold);
+
+letter-spacing:2px;
+
+}
+
+.nav-links{
+
+display:flex;
+gap:35px;
+
+}
+
+.nav-links a{
+
+text-decoration:none;
+color:white;
+font-weight:500;
+
+transition:.3s;
+
+}
+
+.nav-links a:hover{
+
+color:var(--gold);
+
+}
+
+/* HERO */
+
+.hero{
+
+height:100vh;
+
+position:relative;
+
+overflow:hidden;
+
+display:flex;
+
+align-items:center;
+
+}
+
+.hero img{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+filter:brightness(.25);
+
+}
+
+.hero::before{
+
+content:'';
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+rgba(0,0,0,.92),
+rgba(0,0,0,.35)
+);
+
+}
+
+.hero-content{
+
+position:relative;
+
+z-index:2;
+
+max-width:900px;
+
+padding-left:8%;
+
+}
+
+.hero-tag{
+
+display:inline-block;
+
+padding:12px 24px;
+
+border:1px solid rgba(255,255,255,.15);
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(10px);
+
+border-radius:50px;
+
+margin-bottom:25px;
+
+color:var(--gold);
+
+}
+
+.hero h1{
+
+font-family:'Playfair Display',serif;
+
+font-size:120px;
+
+line-height:.9;
+
+margin-bottom:20px;
+
+}
+
+.hero h1 span{
+
+color:var(--green);
+
+}
+
+.hero p{
+
+font-size:18px;
+
+line-height:2;
+
+max-width:700px;
+
+color:#d5d5d5;
+
+margin-bottom:35px;
+
+}
+
+.hero-buttons{
+
+display:flex;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+}
+
+.btn-gold{
+
+padding:18px 35px;
+
+background:var(--gold);
+
+color:black;
+
+font-weight:700;
+
+border-radius:50px;
+
+text-decoration:none;
+
+}
+
+.btn-outline{
+
+padding:18px 35px;
+
+border:2px solid white;
+
+color:white;
+
+border-radius:50px;
+
+text-decoration:none;
+
+}
+
+/* FLOATING LIGHTS */
+
+.light{
+
+position:absolute;
+
+width:300px;
+height:300px;
+
+border-radius:50%;
+
+background:var(--green);
+
+filter:blur(140px);
+
+opacity:.18;
+
+animation:floatLight 10s infinite ease-in-out;
+
+}
+
+.light1{
+
+top:10%;
+right:10%;
+
+}
+
+.light2{
+
+bottom:10%;
+left:5%;
+
+animation-delay:3s;
+
+}
+
+@keyframes floatLight{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-40px);
+}
+
+}
+
+/* STATS */
+
+.stats{
+
+background:#0f0f0f;
+
+padding:45px;
+
+display:flex;
+
+justify-content:center;
+
+gap:90px;
+
+flex-wrap:wrap;
+
+border-top:1px solid rgba(255,255,255,.08);
+border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.stat{
+
+text-align:center;
+
+}
+
+.stat h2{
+
+font-family:'Playfair Display',serif;
+
+font-size:55px;
+
+color:var(--gold);
+
+}
+
+.stat p{
+
+color:#bbb;
+
+}
+
+/* SECTION */
+
+.section{
+
+padding:120px 8%;
+
+}
+
+/* WORLD OF FLAVOURS */
+
+.flavour-layout{
+
+display:grid;
+
+grid-template-columns:55% 45%;
+
+gap:60px;
+
+align-items:center;
+
+}
+
+.flavour-image{
+
+height:750px;
+
+overflow:hidden;
+
+border-radius:35px;
+
+position:relative;
+
+}
+
+.flavour-image img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+transition:.7s;
+
+}
+
+.flavour-image:hover img{
+
+transform:scale(1.08);
+
+}
+
+.flavour-content h5{
+
+letter-spacing:4px;
+
+color:var(--gold);
+
+margin-bottom:15px;
+
+}
+
+.flavour-content h2{
+
+font-family:'Playfair Display',serif;
+
+font-size:80px;
+
+line-height:1;
+
+margin-bottom:25px;
+
+}
+
+.flavour-content p{
+
+line-height:2;
+
+color:#bbb;
+
+margin-bottom:20px;
+
+}
+
+.quote-box{
+
+padding:30px;
+
+background:rgba(255,255,255,.04);
+
+border-left:4px solid var(--gold);
+
+border-radius:20px;
+
+backdrop-filter:blur(10px);
+
+}
+
+/* CUISINE DISTRICT */
+
+.title{
+
+text-align:center;
+
+margin-bottom:70px;
+
+}
+
+.title h2{
+
+font-family:'Playfair Display',serif;
+
+font-size:80px;
+
+color:var(--gold);
+
+}
+
+.title p{
+
+max-width:800px;
+
+margin:auto;
+
+margin-top:15px;
+
+line-height:2;
+
+color:#bbb;
+
+}
+
+.cuisine-grid{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:25px;
+
+}
+
+.cuisine-card{
+
+background:var(--card);
+
+border-radius:30px;
+
+overflow:hidden;
+
+transition:.5s;
+
+cursor:pointer;
+
+border:1px solid rgba(255,255,255,.05);
+
+}
+
+.cuisine-card:hover{
+
+transform:translateY(-10px);
+
+border-color:var(--gold);
+
+}
+
+.cuisine-card img{
+
+width:100%;
+height:240px;
+
+object-fit:cover;
+
+}
+
+.cuisine-content{
+
+padding:25px;
+
+}
+
+.cuisine-content h3{
+
+font-family:'Playfair Display',serif;
+
+font-size:30px;
+
+margin-bottom:10px;
+
+color:var(--gold);
+
+}
+
+.cuisine-content p{
+
+line-height:1.8;
+
+color:#bbb;
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+.flavour-layout{
+grid-template-columns:1fr;
+}
+
+.cuisine-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.hero h1{
+font-size:80px;
+}
+
+}
+
+@media(max-width:768px){
+
+.nav-links{
+display:none;
+}
+
+.hero-content{
+padding:0 8%;
+}
+
+.hero h1{
+font-size:55px;
+}
+
+.hero p{
+font-size:15px;
+}
+
+.flavour-content h2{
+font-size:45px;
+}
+
+.title h2{
+font-size:45px;
+}
+
+.cuisine-grid{
+grid-template-columns:1fr;
+}
+
+.flavour-image{
+height:450px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+ZAUQ
+</div>
+
+<div class="nav-links">
+
+<a href="#home">Home</a>
+<a href="#flavours">Flavours</a>
+<a href="#district">District</a>
+<a href="#menu">Menu</a>
+
+</div>
+
+</nav>
+
+<section class="hero" id="home">
+
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&auto=format&fit=crop">
+
+<div class="light light1"></div>
+<div class="light light2"></div>
+
+<div class="hero-content">
+
+<div class="hero-tag">
+
+THE CULINARY DISTRICT • BHOPAL
+
+</div>
+
+<h1>
+
+ZAUQ
+
+<span>MULTICUISINE</span>
+
+</h1>
+
+<p>
+
+A premium dining destination bringing together Indian delicacies,
+Chinese specialties, Thai cuisine, Italian favorites, signature kebabs,
+buffets, rich shakes and handcrafted beverages.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="btn-gold">
+
+Explore Menu
+
+</a>
+
+<a href="tel:08519095720" class="btn-outline">
+
+Call Now
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="stats">
+
+<div class="stat">
+<h2>150+</h2>
+<p>Dishes</p>
+</div>
+
+<div class="stat">
+<h2>10+</h2>
+<p>Cuisine Styles</p>
+</div>
+
+<div class="stat">
+<h2>100%</h2>
+<p>Fresh Ingredients</p>
+</div>
+
+<div class="stat">
+<h2>Luxury</h2>
+<p>Dining Experience</p>
+</div>
+
+</div>
+
+<section class="section" id="flavours">
+
+<div class="flavour-layout">
+
+<div class="flavour-image">
+
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1800&auto=format&fit=crop">
+
+</div>
+
+<div class="flavour-content">
+
+<h5>WORLD OF FLAVOURS</h5>
+
+<h2>
+
+A JOURNEY THROUGH
+GLOBAL CUISINES
+
+</h2>
+
+<p>
+
+Experience an extraordinary blend of Indian, Chinese,
+Thai and Italian cuisines prepared by expert chefs.
+
+</p>
+
+<p>
+
+Every plate is crafted to deliver authentic flavours,
+premium ingredients and a memorable dining experience.
+
+</p>
+
+<div class="quote-box">
+
+✨ "Food is not just a meal, it's an experience."
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="district">
+
+<div class="title">
+
+<h2>
+CULINARY DISTRICTS
+</h2>
+
+<p>
+
+Explore specialised food zones featuring cuisine from around the world.
+
+</p>
+
+</div>
+
+<div class="cuisine-grid">
+
+<div class="cuisine-card">
+
+<img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1800&auto=format&fit=crop">
+
+<div class="cuisine-content">
+
+<h3>Indian Kitchen</h3>
+
+<p>
+Rich curries, biryanis and authentic regional flavours.
+</p>
+
+</div>
+
+</div>
+
+<div class="cuisine-card">
+
+<img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=1800&auto=format&fit=crop">
+
+<div class="cuisine-content">
+
+<h3>Chinese Studio</h3>
+
+<p>
+Wok tossed noodles, fried rice and Asian favourites.
+</p>
+
+</div>
+
+</div>
+
+<div class="cuisine-card">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1800&auto=format&fit=crop">
+
+<div class="cuisine-content">
+
+<h3>Italian Avenue</h3>
+
+<p>
+Stone baked pizzas, pasta and continental delights.
+</p>
+
+</div>
+
+</div>
+
+<div class="cuisine-card">
+
+<img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=1800&auto=format&fit=crop">
+
+<div class="cuisine-content">
+
+<h3>Kebab House</h3>
+
+<p>
+Tender kebabs, tandoori platters and grill specialties.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PART 2 STARTS HERE -->
+<section class="section" id="menu">
+
+<div class="title">
+
+<h2>
+THE GRAND MENU
+</h2>
+
+<p>
+Explore signature kebabs, Indian curries, Chinese delicacies,
+Thai specials, pizzas, shakes and handcrafted beverages.
+</p>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="menu-search">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search kebab, pizza, noodles, curry..."
+>
+
+</div>
+
+<!-- KEBAB HOUSE -->
+
+<div class="district-section">
+
+<div class="district-left">
+
+<span class="district-no">
+01
+</span>
+
+<h2>
+KEBAB HOUSE
+</h2>
+
+<p>
+Tender kebabs and grilled delicacies prepared with authentic spices.
+</p>
+
+</div>
+
+<div class="district-right">
+
+<div class="menu-card">
+<h3>Chicken Malai Kebab</h3>
+<span>₹325</span>
+</div>
+
+<div class="menu-card">
+<h3>Chicken Tikka Kebab</h3>
+<span>₹345</span>
+</div>
+
+<div class="menu-card">
+<h3>Tandoori Chicken</h3>
+<span>₹395</span>
+</div>
+
+<div class="menu-card">
+<h3>Chicken Seekh Kebab</h3>
+<span>₹365</span>
+</div>
+
+<div class="menu-card">
+<h3>Mutton Seekh Kebab</h3>
+<span>₹425</span>
+</div>
+
+<div class="menu-card">
+<h3>Chicken Afghani</h3>
+<span>₹385</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="food-banner">
+
+<img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=1800&auto=format&fit=crop">
+
+<div class="food-overlay">
+
+<h2>
+Kebab House
+</h2>
+
+</div>
+
+</div>
+
+<!-- INDIAN KITCHEN -->
+
+<div class="district-section">
+
+<div class="district-left">
+
+<span class="district-no">
+02
+</span>
+
+<h2>
+INDIAN KITCHEN
+</h2>
+
+<p>
+Rich curries, paneer specialties and authentic Indian flavors.
+</p>
+
+</div>
+
+<div class="district-right">
+
+<div class="menu-card">
+<h3>Paneer Butter Masala</h3>
+<span>₹260</span>
+</div>
+
+<div class="menu-card">
+<h3>Kadai Paneer</h3>
+<span>₹280</span>
+</div>
+
+<div class="menu-card">
+<h3>Shahi Paneer</h3>
+<span>₹275</span>
+</div>
+
+<div class="menu-card">
+<h3>Dal Tadka</h3>
+<span>₹190</span>
+</div>
+
+<div class="menu-card">
+<h3>Dal Fry</h3>
+<span>₹180</span>
+</div>
+
+<div class="menu-card">
+<h3>Mix Veg</h3>
+<span>₹230</span>
+</div>
+
+<div class="menu-card">
+<h3>Veg Kolhapuri</h3>
+<span>₹250</span>
+</div>
+
+<div class="menu-card">
+<h3>Jeera Rice</h3>
+<span>₹180</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="food-banner">
+
+<img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1800&auto=format&fit=crop">
+
+<div class="food-overlay">
+
+<h2>
+Indian Kitchen
+</h2>
+
+</div>
+
+</div>
+
+<!-- CHINESE STUDIO -->
+
+<div class="district-section">
+
+<div class="district-left">
+
+<span class="district-no">
+03
+</span>
+
+<h2>
+CHINESE STUDIO
+</h2>
+
+<p>
+Wok tossed noodles, fried rice and signature Asian creations.
+</p>
+
+</div>
+
+<div class="district-right">
+
+<div class="menu-card">
+<h3>Veg Hakka Noodles</h3>
+<span>₹220</span>
+</div>
+
+<div class="menu-card">
+<h3>Chicken Hakka Noodles</h3>
+<span>₹260</span>
+</div>
+
+<div class="menu-card">
+<h3>Schezwan Noodles</h3>
+<span>₹250</span>
+</div>
+
+<div class="menu-card">
+<h3>Veg Fried Rice</h3>
+<span>₹230</span>
+</div>
+
+<div class="menu-card">
+<h3>Chicken Fried Rice</h3>
+<span>₹280</span>
+</div>
+
+<div class="menu-card">
+<h3>Chilli Paneer</h3>
+<span>₹290</span>
+</div>
+
+<div class="menu-card">
+<h3>Chicken Chilli</h3>
+<span>₹340</span>
+</div>
+
+<div class="menu-card">
+<h3>Manchurian Dry</h3>
+<span>₹280</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="food-banner">
+
+<img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=1800&auto=format&fit=crop">
+
+<div class="food-overlay">
+
+<h2>
+Chinese Studio
+</h2>
+
+</div>
+
+</div>
+
+<!-- THAI PAVILION -->
+
+<div class="district-section">
+
+<div class="district-left">
+
+<span class="district-no">
+04
+</span>
+
+<h2>
+THAI PAVILION
+</h2>
+
+<p>
+Traditional Thai curries and aromatic specialties.
+</p>
+
+</div>
+
+<div class="district-right">
+
+<div class="menu-card">
+<h3>Thai Green Curry</h3>
+<span>₹395</span>
+</div>
+
+<div class="menu-card">
+<h3>Thai Red Curry</h3>
+<span>₹395</span>
+</div>
+
+<div class="menu-card">
+<h3>Thai Basil Rice</h3>
+<span>₹320</span>
+</div>
+
+<div class="menu-card">
+<h3>Thai Noodles</h3>
+<span>₹340</span>
+</div>
+
+<div class="menu-card">
+<h3>Thai Veg Curry</h3>
+<span>₹365</span>
+</div>
+
+<div class="menu-card">
+<h3>Jasmine Rice</h3>
+<span>₹180</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="food-banner">
+
+<img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=1800&auto=format&fit=crop">
+
+<div class="food-overlay">
+
+<h2>
+Thai Pavilion
+</h2>
+
+</div>
+
+</div>
+
+<!-- ITALIAN AVENUE -->
+
+<div class="district-section">
+
+<div class="district-left">
+
+<span class="district-no">
+05
+</span>
+
+<h2>
+ITALIAN AVENUE
+</h2>
+
+<p>
+Stone baked pizzas and authentic Italian delights.
+</p>
+
+</div>
+
+<div class="district-right">
+
+<div class="menu-card">
+<h3>Margherita Pizza</h3>
+<span>₹195</span>
+</div>
+
+<div class="menu-card">
+<h3>Veggie Supreme Pizza</h3>
+<span>₹245</span>
+</div>
+
+<div class="menu-card">
+<h3>Farm Fresh Pizza</h3>
+<span>₹255</span>
+</div>
+
+<div class="menu-card">
+<h3>Paneer Tikka Pizza</h3>
+<span>₹295</span>
+</div>
+
+<div class="menu-card">
+<h3>Cheese Burst Pizza</h3>
+<span>₹315</span>
+</div>
+
+<div class="menu-card">
+<h3>Veg Loaded Pizza</h3>
+<span>₹345</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="food-banner">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1800&auto=format&fit=crop">
+
+<div class="food-overlay">
+
+<h2>
+Italian Avenue
+</h2>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.menu-search{
+max-width:800px;
+margin:0 auto 90px;
+}
+
+.menu-search input{
+width:100%;
+padding:22px;
+border:none;
+outline:none;
+border-radius:60px;
+background:#161616;
+color:white;
+font-size:16px;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.district-section{
+display:grid;
+grid-template-columns:30% 70%;
+gap:40px;
+margin-bottom:120px;
+}
+
+.district-no{
+font-family:'Playfair Display',serif;
+font-size:90px;
+color:var(--gold);
+display:block;
+}
+
+.district-left h2{
+font-family:'Playfair Display',serif;
+font-size:60px;
+color:var(--gold);
+margin-bottom:15px;
+}
+
+.district-left p{
+line-height:2;
+color:#bbb;
+}
+
+.district-right{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+
+.menu-card{
+background:#151515;
+padding:24px;
+border-radius:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border:1px solid rgba(255,255,255,.06);
+transition:.4s;
+}
+
+.menu-card:hover{
+transform:translateY(-8px);
+border-color:var(--gold);
+}
+
+.menu-card span{
+color:var(--gold);
+font-weight:700;
+}
+
+.food-banner{
+height:500px;
+overflow:hidden;
+border-radius:35px;
+position:relative;
+margin-bottom:120px;
+}
+
+.food-banner img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.food-overlay{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+padding:45px;
+background:linear-gradient(
+transparent,
+rgba(0,0,0,.92)
+);
+}
+
+.food-overlay h2{
+font-family:'Playfair Display',serif;
+font-size:70px;
+color:white;
+}
+
+@media(max-width:1000px){
+
+.district-section{
+grid-template-columns:1fr;
+}
+
+.district-right{
+grid-template-columns:1fr;
+}
+
+.food-overlay h2{
+font-size:40px;
+}
+
+.district-left h2{
+font-size:40px;
+}
+
+}
+
+</style>
+
+<!-- PART 3 STARTS HERE -->
+<section class="section" id="contact">
+
+<div class="title">
+
+<h2>
+RESERVATION LOUNGE
+</h2>
+
+<p>
+Reserve your table and experience one of Bhopal's most luxurious
+multicuisine dining destinations.
+</p>
+
+</div>
+
+<div class="reservation-layout">
+
+<div class="reservation-card">
+
+<div class="premium-badge">
+
+✨ ZAUQ MULTICUISINE
+
+</div>
+
+<h2>
+
+AN EXTRAORDINARY
+DINING EXPERIENCE
+
+</h2>
+
+<p>
+
+From signature kebabs and authentic Indian cuisine to Chinese,
+Thai and Italian delicacies, Zauq offers a premium culinary
+experience overlooking the beautiful lake view surroundings.
+
+</p>
+
+<div class="info-grid">
+
+<div class="info-box">
+
+<h4>📍 Address</h4>
+
+<p>
+
+Lake View Road,<br>
+Krishna Nagar,<br>
+Shymala Hills,<br>
+Bhopal,<br>
+Madhya Pradesh 462002
+
+</p>
+
+</div>
+
+<div class="info-box">
+
+<h4>📞 Contact</h4>
+
+<p>
+
+08519095720
+
+</p>
+
+</div>
+
+<div class="info-box">
+
+<h4>🍽️ Cuisine</h4>
+
+<p>
+
+Indian • Chinese • Thai • Italian • Kebab
+
+</p>
+
+</div>
+
+<div class="info-box">
+
+<h4>⭐ Experience</h4>
+
+<p>
+
+Luxury Dining • Buffet • Family Restaurant
+
+</p>
+
+</div>
+
+</div>
+
+<div class="action-buttons">
+
+<a
+href="tel:08519095720"
+class="call-btn">
+
+Call Now
+
+</a>
+
+<a
+href="https://wa.me/918519095720?text=Hello%20ZAUQ%20Multicuisine,%20I%20would%20like%20to%20reserve%20a%20table."
+target="_blank"
+class="whatsapp-btn">
+
+WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<div class="reservation-image">
+
+<img
+src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&auto=format&fit=crop"
+alt="ZAUQ Multicuisine">
+
+<div class="image-content">
+
+<h3>
+
+WORLD CLASS
+CULINARY EXPERIENCE
+
+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DRINKS LOUNGE -->
+
+<section class="drinks-lounge">
+
+<div class="title">
+
+<h2>
+
+SIGNATURE DRINKS BAR
+
+</h2>
+
+</div>
+
+<div class="drinks-grid">
+
+<div class="drink-card">
+
+<img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=1200">
+
+<div class="drink-content">
+
+<h3>Shake Lab</h3>
+
+<p>
+Rich chocolate shakes, Oreo delights and signature creations.
+</p>
+
+</div>
+
+</div>
+
+<div class="drink-card">
+
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200">
+
+<div class="drink-content">
+
+<h3>Tea & Coffee Lounge</h3>
+
+<p>
+Premium coffee, tea selections and refreshing beverages.
+</p>
+
+</div>
+
+</div>
+
+<div class="drink-card">
+
+<img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=1200">
+
+<div class="drink-content">
+
+<h3>Dessert Studio</h3>
+
+<p>
+Sweet endings with handcrafted desserts and indulgent treats.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MAP -->
+
+<section class="map-section">
+
+<div class="title">
+
+<h2>
+
+VISIT ZAUQ
+
+</h2>
+
+</div>
+
+<iframe
+src="https://maps.google.com/maps?q=Shymala%20Hills%20Bhopal&t=&z=15&ie=UTF8&iwloc=&output=embed"
+loading="lazy"
+allowfullscreen>
+</iframe>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-logo">
+
+ZAUQ
+
+</div>
+
+<p class="footer-subtitle">
+
+The Culinary District • Bhopal
+
+</p>
+
+<div class="footer-links">
+
+<a href="#home">Home</a>
+<a href="#flavours">Flavours</a>
+<a href="#district">Districts</a>
+<a href="#menu">Menu</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+<div class="footer-copy">
+
+© 2025 ZAUQ Multicuisine.
+All Rights Reserved.
+
+</div>
+
+</footer>
+
+<!-- FLOATING BUTTONS -->
+
+<a
+href="https://wa.me/918519095720"
+target="_blank"
+class="floating-whatsapp">
+
+💬
+
+</a>
+
+<a
+href="tel:08519095720"
+class="floating-call">
+
+📞
+
+</a>
+
+<style>
+
+/* RESERVATION */
+
+.reservation-layout{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:50px;
+
+align-items:center;
+
+margin-top:60px;
+
+}
+
+.reservation-card{
+
+background:#111;
+
+padding:60px;
+
+border-radius:35px;
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.premium-badge{
+
+display:inline-block;
+
+padding:12px 24px;
+
+background:rgba(212,175,55,.15);
+
+color:var(--gold);
+
+border-radius:50px;
+
+margin-bottom:20px;
+
+}
+
+.reservation-card h2{
+
+font-family:'Playfair Display',serif;
+
+font-size:65px;
+
+line-height:1;
+
+margin-bottom:25px;
+
+}
+
+.reservation-card p{
+
+line-height:2;
+
+color:#bbb;
+
+}
+
+.info-grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:15px;
+
+margin-top:30px;
+
+margin-bottom:30px;
+
+}
+
+.info-box{
+
+background:#181818;
+
+padding:20px;
+
+border-radius:18px;
+
+}
+
+.info-box h4{
+
+color:var(--gold);
+
+margin-bottom:10px;
+
+}
+
+.reservation-image{
+
+height:800px;
+
+overflow:hidden;
+
+border-radius:35px;
+
+position:relative;
+
+}
+
+.reservation-image img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+}
+
+.image-content{
+
+position:absolute;
+
+bottom:0;
+
+left:0;
+
+width:100%;
+
+padding:40px;
+
+background:linear-gradient(
+transparent,
+rgba(0,0,0,.95)
+);
+
+}
+
+.image-content h3{
+
+font-family:'Playfair Display',serif;
+
+font-size:45px;
+
+}
+
+/* BUTTONS */
+
+.action-buttons{
+
+display:flex;
+
+gap:15px;
+
+margin-top:20px;
+
+flex-wrap:wrap;
+
+}
+
+.call-btn{
+
+padding:16px 30px;
+
+background:var(--gold);
+
+color:black;
+
+font-weight:700;
+
+text-decoration:none;
+
+border-radius:50px;
+
+}
+
+.whatsapp-btn{
+
+padding:16px 30px;
+
+background:#25D366;
+
+color:white;
+
+font-weight:700;
+
+text-decoration:none;
+
+border-radius:50px;
+
+}
+
+/* DRINKS */
+
+.drinks-lounge{
+
+margin-top:120px;
+
+}
+
+.drinks-grid{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:25px;
+
+}
+
+.drink-card{
+
+background:#111;
+
+border-radius:30px;
+
+overflow:hidden;
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.4s;
+
+}
+
+.drink-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.drink-card img{
+
+width:100%;
+
+height:280px;
+
+object-fit:cover;
+
+}
+
+.drink-content{
+
+padding:25px;
+
+}
+
+.drink-content h3{
+
+font-family:'Playfair Display',serif;
+
+color:var(--gold);
+
+margin-bottom:10px;
+
+}
+
+/* MAP */
+
+.map-section{
+
+margin-top:120px;
+
+}
+
+.map-section iframe{
+
+width:100%;
+
+height:550px;
+
+border:none;
+
+border-radius:35px;
+
+}
+
+/* FOOTER */
+
+footer{
+
+margin-top:120px;
+
+padding:100px 8%;
+
+background:#070707;
+
+text-align:center;
+
+border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+.footer-logo{
+
+font-family:'Playfair Display',serif;
+
+font-size:90px;
+
+color:var(--gold);
+
+margin-bottom:10px;
+
+}
+
+.footer-subtitle{
+
+color:#aaa;
+
+margin-bottom:30px;
+
+}
+
+.footer-links{
+
+display:flex;
+
+justify-content:center;
+
+gap:30px;
+
+flex-wrap:wrap;
+
+margin-bottom:30px;
+
+}
+
+.footer-links a{
+
+color:white;
+
+text-decoration:none;
+
+}
+
+.footer-copy{
+
+color:#777;
+
+}
+
+/* FLOATING BUTTONS */
+
+.floating-whatsapp{
+
+position:fixed;
+
+right:25px;
+
+bottom:110px;
+
+width:75px;
+
+height:75px;
+
+background:#25D366;
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:30px;
+
+text-decoration:none;
+
+z-index:9999;
+
+animation:pulse 2s infinite;
+
+}
+
+.floating-call{
+
+position:fixed;
+
+right:25px;
+
+bottom:25px;
+
+width:75px;
+
+height:75px;
+
+background:var(--gold);
+
+color:black;
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:30px;
+
+text-decoration:none;
+
+z-index:9999;
+
+animation:pulse 2s infinite .5s;
+
+}
+
+@keyframes pulse{
+
+0%,100%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.08);
+}
+
+}
+
+@media(max-width:1100px){
+
+.reservation-layout{
+grid-template-columns:1fr;
+}
+
+.info-grid{
+grid-template-columns:1fr;
+}
+
+.drinks-grid{
+grid-template-columns:1fr;
+}
+
+.reservation-image{
+height:450px;
+}
+
+.reservation-card h2{
+font-size:42px;
+}
+
+.footer-logo{
+font-size:55px;
+}
+
+}
+
+</style>
+
+<script>
+
+/* SEARCH FILTER */
+
+const searchInput=document.getElementById('searchInput');
+
+if(searchInput){
+
+searchInput.addEventListener('keyup',()=>{
+
+const value=searchInput.value.toLowerCase();
+
+document.querySelectorAll('.menu-card').forEach(card=>{
+
+const text=card.innerText.toLowerCase();
+
+card.style.display=
+text.includes(value)
+? 'flex'
+: 'none';
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
